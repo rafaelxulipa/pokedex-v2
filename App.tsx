@@ -4,6 +4,7 @@ import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { GlobalProvider, useGlobal } from './context/GlobalContext';
 import { Youtube } from 'lucide-react';
 import { YOUTUBE_URL } from './components/YoutubePromo';
+import ManagedBy from './components/ManagedBy';
 import Home from './pages/Home';
 import PokemonDetails from './pages/PokemonDetails';
 import Compare from './pages/Compare';
@@ -226,6 +227,9 @@ const Footer: React.FC = () => {
                 <Link to="/lets-go" className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
                     Pokédex de Let's Go Pikachu e Eevee
                 </Link>
+            </div>
+            <div className="mt-6">
+                <ManagedBy />
             </div>
         </footer>
     );
