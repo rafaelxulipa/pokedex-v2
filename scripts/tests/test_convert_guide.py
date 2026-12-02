@@ -134,3 +134,33 @@ def test_keep_pdfs_does_not_overwrite_the_existing_file(converted):
     assert custom.stat().st_size == marked_size
     index = json.loads((out / "index.json").read_text(encoding="utf-8"))
     assert index["downloads"][0]["bytes"] == marked_size
+
+
+def test_numbered_steps_become_one_ordered_list_across_pages(tmp_path):
+    source = tmp_path / "pdfs"
+    source.mkdir()
+    doc = pymupdf.open()
+
+    def step(page, number, y, text):
+        page.draw_circle((68, y - 3), 6, fill=color("c8102e"), color=None)
+        page.insert_text((66, y), str(number), fontname="cobo", fontsize=7.4, color=(1, 1, 1))
+        page.insert_text((82, y), text, fontname="helv", fontsize=10.8, color=color("1e1f24"))
+
+    first = doc.new_page(width=595.28, height=841.89)
+    first.insert_text((62, 180), "Roteiro", fontname="cobo", fontsize=11.0, color=color("1e1f24"))
+    step(first, 1, 205, "Entre pela porta do norte.")
+    step(first, 2, 226, "Suba a escada e siga pela")
+    first.insert_text((82, 242), "direita.", fontname="helv", fontsize=10.8, color=color("1e1f24"))
+    step(doc.new_page(width=595.28, height=841.89), 3, 80, "Pegue o item.")
+    doc.set_toc([[1, "Capítulo Um", 1]])
+    doc.save(source / "steps.pdf")
+
+    config = {"slug": "steps", "title": "T", "subtitle": "", "console": "", "description": "", "accent": "#000000",
+              "fonts": {"body": "Helvetica", "ui": "Courier", "h3": ["Courier-Bold", 11.0]},
+              "pdfs": [{"file": "steps.pdf", "label": "PDF"}]}
+    cg.Converter(source, "steps", config, public=tmp_path / "public").run()
+    blocks = json.loads((tmp_path / "public" / "steps" / "chapters" / "1.json").read_text(encoding="utf-8"))["blocks"]
+
+    assert [b["t"] for b in blocks] == ["h3", "list"], blocks
+    assert ["".join(r["t"] for r in item) for item in blocks[1]["items"]] == [
+        "Entre pela porta do norte.", "Suba a escada e siga pela direita.", "Pegue o item."]

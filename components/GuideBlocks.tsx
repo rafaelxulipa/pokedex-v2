@@ -185,7 +185,7 @@ const GuideBlocks: React.FC<GuideBlocksProps> = ({ slug, blocks, accent, adBefor
           case 'list': {
             const List = block.ordered ? 'ol' : 'ul';
             return (
-              <List key={index} className={`mb-4 ml-6 space-y-2 text-[17px] leading-8 text-gray-700 dark:text-gray-300 ${block.ordered ? 'list-decimal' : 'list-disc'} marker:text-gray-400`}>
+              <List key={index} start={block.start} className={`mb-4 ml-6 space-y-2 text-[17px] leading-8 text-gray-700 dark:text-gray-300 ${block.ordered ? 'list-decimal' : 'list-disc'} marker:text-gray-400`}>
                 {block.items.map((runs, i) => (
                   <li key={i} className="pl-1">
                     <Runs runs={runs} />

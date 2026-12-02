@@ -149,6 +149,25 @@ class Page:
                     break
         return merged
 
+    def panels(self):
+        return [
+            pymupdf.Rect(d["rect"]) for d in self.page.get_drawings()
+            if d.get("fill") is not None and 100 <= d["rect"].width < 200 and 60 <= d["rect"].height < 200
+        ]
+
+    # -- numbered steps --------------------------------------------------------
+    def list_markers(self):
+        """White step numbers drawn on top of a small filled circle -> [(line index, number)]."""
+        badges = [
+            pymupdf.Rect(d["rect"]) for d in self.page.get_drawings()
+            if d.get("fill") is not None and 10 <= d["rect"].width <= 16 and 10 <= d["rect"].height <= 16
+        ]
+        return [
+            (i, int(l["text"].strip())) for i, l in enumerate(self.lines)
+            if l["color"] == "ffffff" and re.fullmatch(r"\d{1,2}", l["text"].strip())
+            and any(inside(r, l["bbox"]) for r in badges)
+        ]
+
 
 def is_cardish(line):
     """Small UI-style text used inside cards/tables (not body prose, headings or callouts)."""
@@ -259,13 +278,19 @@ class Converter:
             toc_titles = {norm(t[1]) for t in page.toc if t[0] > 1}
             page.lines = [
                 l for l in page.lines
-                if not (l["bbox"].y0 < 150 and l["font"].startswith(UI_FONT) and norm(l["text"]) not in toc_titles)
+                if not (l["bbox"].y0 < 150 and l["font"].startswith(UI_FONT)
+                        and (norm(l["text"]) not in toc_titles or l["size"] > self.h2_sig[1]))
             ]
         containers = page.containers()
         items = []  # (y, x, kind, payload)
         pictures = []  # images and cards; grouped into rows afterwards
         used_lines = set()
         used_images = set()
+
+        # numbered steps: real ordered lists (done first, so the numbers are never cropped as a picture)
+        for block, y, x, used in self.numbered_lists(page):
+            items.append((y, x, "block", block))
+            used_lines.update(used)
 
         # Cards with a coloured header rect keep their body outside any rect: grow the region downward
         extended = []
@@ -373,6 +398,12 @@ class Converter:
                     box |= im["bbox"]
                     used_images.add(k)
             box = pymupdf.Rect(box.x0 - 8, box.y0 - 8, box.x1 + 8, box.y1 + 8)
+            # side-by-side panels (too narrow to be containers): keep them whole, with the sprite above the text
+            for panel in page.panels():
+                if any(inside(panel, l["bbox"]) for l in cluster_lines):
+                    box |= panel
+                    # the sprites inside the panel are already part of the crop
+                    pictures[:] = [pc for pc in pictures if not (pc["kind"] == "img" and inside(panel, pc["rect"]))]
             alt = " ".join(l["text"].strip() for l in sorted(cluster_lines, key=lambda l: (round(l["bbox"].y0 / 4), l["bbox"].x0)))
             pictures.append({"rect": box, "kind": "card", "alt": re.sub(r"\s+", " ", alt)[:600],
                              "pic": self.save_region(page, box, max_width=1500)})
@@ -480,6 +511,42 @@ class Converter:
     def is_caption(line):
         return line["font"].startswith(UI_FONT) and line["color"] in ("6b6e78", "7a7d86") and line["size"] in (7.8, 8.0) and len(line["text"]) > 12
 
+    def numbered_lists(self, page):
+        """Step markers + the body text beside them -> [(list block, y, x, used line indexes)]."""
+        markers = sorted(page.list_markers(), key=lambda m: page.lines[m[0]]["bbox"].y0)
+        lists = []
+        for pos, (index, number) in enumerate(markers):
+            marker = page.lines[index]["bbox"]
+            next_y = page.lines[markers[pos + 1][0]]["bbox"].y0 if pos + 1 < len(markers) else page.height
+            beside = sorted(
+                [i for i, l in enumerate(page.lines)
+                 if l["font"].startswith(BODY_FONT) and l["bbox"].x0 > marker.x1 + 4
+                 and marker.y0 <= (l["bbox"].y0 + l["bbox"].y1) / 2 < next_y],
+                key=lambda i: (page.lines[i]["bbox"].y0, page.lines[i]["bbox"].x0),
+            )
+            text = []
+            for i in beside:
+                if text and (page.lines[i]["bbox"].y0 - page.lines[text[-1]]["bbox"].y1 > 5
+                             or abs(page.lines[i]["bbox"].x0 - page.lines[text[0]]["bbox"].x0) > 3):
+                    break
+                text.append(i)
+            if not text:
+                continue
+            runs = runs_from_spans([page.lines[i]["spans"] for i in text])
+            current = lists[-1] if lists else None
+            if not (current and number == current["next"] and marker.y0 - current["bottom"] < 20):
+                current = {"block": {"t": "list", "ordered": True, "items": []}, "y": marker.y0, "x": marker.x0,
+                           "used": [], "first": number}
+                lists.append(current)
+            current["block"]["items"].append(runs)
+            current["used"] += [index, *text]
+            current["next"] = number + 1
+            current["bottom"] = page.lines[text[-1]]["bbox"].y1
+        for entry in lists:
+            if entry["first"] != 1:
+                entry["block"]["start"] = entry["first"]
+        return [(e["block"], e["y"], e["x"], e["used"]) for e in lists]
+
     # -- whole document -------------------------------------------------------------
     def run(self):
         cfg = self.config
@@ -522,6 +589,11 @@ class Converter:
                     else:
                         last["t"] += " "
                     blocks[-1]["runs"].extend(page_blocks[0]["runs"])
+                    page_blocks = page_blocks[1:]
+                # a numbered list that goes on in the next page stays a single list
+                if (page_blocks and blocks and blocks[-1]["t"] == "list" and page_blocks[0]["t"] == "list"
+                        and page_blocks[0].get("start", 1) == blocks[-1].get("start", 1) + len(blocks[-1]["items"])):
+                    blocks[-1]["items"].extend(page_blocks[0]["items"])
                     page_blocks = page_blocks[1:]
                 blocks.extend(page_blocks)
             blocks = self.add_ids(blocks)

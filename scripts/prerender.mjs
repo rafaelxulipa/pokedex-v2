@@ -50,7 +50,7 @@ const blocksHtml = (slug, blocks) =>
           return `<figure>${b.items.map((i) => `<img src="${esc(i.src)}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy">`).join('')}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
         case 'list': {
           const tag = b.ordered ? 'ol' : 'ul';
-          return `<${tag}>${b.items.map((r) => `<li>${runsHtml(r)}</li>`).join('')}</${tag}>`;
+          return `<${tag}${b.start ? ` start="${Number(b.start)}"` : ''}>${b.items.map((r) => `<li>${runsHtml(r)}</li>`).join('')}</${tag}>`;
         }
         case 'callout':
           return `<aside><strong>${CALLOUT_LABELS[b.kind] ?? 'Nota'}</strong>${b.paras.map((p) => `<p>${runsHtml(p)}</p>`).join('')}</aside>`;
