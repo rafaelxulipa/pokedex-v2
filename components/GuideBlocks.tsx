@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Lightbulb, TriangleAlert, Gift, Sparkles, StickyNote, X } from 'lucide-react';
+import { Lightbulb, TriangleAlert, Gift, Sparkles, StickyNote, Route, X } from 'lucide-react';
 import { GuideBlock, GuideImage, GuideRun, GuideTeam } from '../types';
 import { Link } from 'react-router-dom';
 import { artworkUrl, SPRITE_BASE } from '../utils/pokemon';
@@ -60,6 +60,40 @@ const TeamCard: React.FC<{ team: GuideTeam; slug: string; accent: string }> = ({
       ))}
     </ul>
     {team.note && <p className="px-4 py-2 text-xs text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-800">{team.note}</p>}
+  </div>
+);
+
+/** Numbered walkthrough steps, highlighted as a timeline card in the guide colour. */
+const Steps: React.FC<{ items: GuideRun[][]; start?: number; accent: string }> = ({ items, start = 1, accent }) => (
+  <div
+    className="my-6 rounded-3xl border p-4 sm:p-6 shadow-sm"
+    style={{ borderColor: `${accent}40`, background: `linear-gradient(135deg, ${accent}1f, ${accent}08 60%, transparent)` }}
+  >
+    <p className="flex items-center gap-2 mb-4 text-xs font-bold uppercase tracking-widest text-gray-900 dark:text-white">
+      <span className="grid place-items-center w-7 h-7 rounded-lg text-white" style={{ backgroundColor: accent }}>
+        <Route size={15} />
+      </span>
+      Passo a passo
+    </p>
+    <ol start={start}>
+      {items.map((runs, i) => (
+        <li key={i} className="group relative flex gap-3 sm:gap-4 pb-3 last:pb-0">
+          {i < items.length - 1 && (
+            <span aria-hidden="true" className="absolute left-4 top-10 bottom-0 w-0.5 -translate-x-1/2 rounded-full" style={{ backgroundColor: `${accent}4d` }} />
+          )}
+          <span
+            aria-hidden="true"
+            className="relative mt-1 grid place-items-center shrink-0 w-8 h-8 rounded-full text-sm font-bold tabular-nums text-white shadow-md transition-transform group-hover:scale-110"
+            style={{ backgroundColor: accent, boxShadow: `0 0 0 4px ${accent}26` }}
+          >
+            {start + i}
+          </span>
+          <div className="flex-1 min-w-0 rounded-2xl border border-gray-100 dark:border-white/5 bg-white/80 dark:bg-gray-900/60 px-4 py-2 text-[16px] leading-7 text-gray-700 dark:text-gray-200">
+            <Runs runs={runs} />
+          </div>
+        </li>
+      ))}
+    </ol>
   </div>
 );
 
@@ -182,18 +216,17 @@ const GuideBlocks: React.FC<GuideBlocksProps> = ({ slug, blocks, accent, adBefor
                 )}
               </figure>
             );
-          case 'list': {
-            const List = block.ordered ? 'ol' : 'ul';
+          case 'list':
+            if (block.ordered) return <Steps key={index} items={block.items} start={block.start} accent={accent} />;
             return (
-              <List key={index} start={block.start} className={`mb-4 ml-6 space-y-2 text-[17px] leading-8 text-gray-700 dark:text-gray-300 ${block.ordered ? 'list-decimal' : 'list-disc'} marker:text-gray-400`}>
+              <ul key={index} className="mb-4 ml-6 space-y-2 text-[17px] leading-8 text-gray-700 dark:text-gray-300 list-disc marker:text-gray-400">
                 {block.items.map((runs, i) => (
                   <li key={i} className="pl-1">
                     <Runs runs={runs} />
                   </li>
                 ))}
-              </List>
+              </ul>
             );
-          }
           case 'callout': {
             const style = CALLOUTS[block.kind] ?? CALLOUTS.note;
             const Icon = style.icon;
