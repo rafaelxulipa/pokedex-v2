@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChefHat } from 'lucide-react';
 import { SPECIALTY_PT } from '../utils/roommates';
 import { iconUrl, materialSlug } from '../utils/pokopiaCrafting';
+import { MOSSLAX_BOOSTS } from '../utils/pokopiaExtras';
 import Loader from '../components/Loader';
 
 interface Recipe {
@@ -135,6 +136,22 @@ const PokopiaRecipes: React.FC = () => {
           </div>
         </>
       )}
+
+      <section className="mt-10 rounded-2xl bg-white dark:bg-dark-card border border-gray-100 dark:border-gray-800 p-5">
+        <h2 className="text-xl font-extrabold text-gray-800 dark:text-white">Bônus do Mosslax</h2>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          Depois de terminar a história de Bleak Beach e fazer amizade com o Mosslax, o sabor da comida que você oferece ativa um bônus até as 05:00 do jogo.
+          Pratos completos rendem mais que berries.
+        </p>
+        <dl className="mt-4 space-y-2">
+          {MOSSLAX_BOOSTS.map((b) => (
+            <div key={b.flavor} className="flex items-start gap-3">
+              <dt className={`w-24 shrink-0 text-center px-2 py-0.5 rounded-md text-[11px] font-extrabold ${FLAVOR_COLOR[b.flavor]}`}>{FLAVOR_PT[b.flavor]}</dt>
+              <dd className="text-sm text-gray-600 dark:text-gray-300">{b.effect}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <p className="mt-10 text-xs text-center text-gray-400">
         Receitas:{' '}

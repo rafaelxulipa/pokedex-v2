@@ -13,6 +13,9 @@ import Quiz from './pages/Quiz';
 import Team from './pages/Team';
 import IvCalculator from './pages/IvCalculator';
 import PokopiaHub from './pages/PokopiaHub';
+import PokopiaDreamIslands from './pages/PokopiaDreamIslands';
+import PokopiaStamps from './pages/PokopiaStamps';
+import PokopiaNews from './pages/PokopiaNews';
 import PokopiaHabitats from './pages/PokopiaHabitats';
 import PokopiaPokemon from './pages/PokopiaPokemon';
 import PokopiaMap from './pages/PokopiaMap';
@@ -261,6 +264,9 @@ const App: React.FC = () => {
                 <Route path="/pokopia/receitas" element={<><Seo title="Receitas de culinária do Pokopia" description="As 34 receitas de culinária de Pokémon Pokopia, com ingredientes, ajudantes e o movimento que cada prato fortalece." path="/pokopia/receitas" /><PokopiaRecipes /></>} />
                 <Route path="/pokopia/moradia" element={<><Seo title="Calculadora de moradia do Pokopia" description="Agrupe os seus Pokémon em casas de Pokémon Pokopia para maximizar as preferências em comum." path="/pokopia/moradia" /><PokopiaHousing /></>} />
                 <Route path="/pokopia/especialidades" element={<><Seo title="Guia de especialidades do Pokopia" description="Encontre os Pokémon ajudantes de Pokémon Pokopia por especialidade e por região." path="/pokopia/especialidades" /><PokopiaSpecialties /></>} />
+                <Route path="/pokopia/ilhas-dos-sonhos" element={<><Seo title="Dream Islands e lendários do Pokopia" description="Como visitar as Dream Islands em Pokémon Pokopia, o que cada boneco libera e como conseguir os lendários." path="/pokopia/ilhas-dos-sonhos" /><PokopiaDreamIslands /></>} />
+                <Route path="/pokopia/novidades" element={<><Seo title="Novidades e códigos do Pokopia" description="Códigos de Mystery Gift, evento atual e as novidades mais recentes de Pokémon Pokopia." path="/pokopia/novidades" /><PokopiaNews /></>} />
+                <Route path="/pokopia/carimbos" element={<><Seo title="Carimbos do Pokopia" description="Como funciona a cartela de carimbos de Pokémon Pokopia e quantas Life Coins cada carimbo vale." path="/pokopia/carimbos" /><PokopiaStamps /></>} />
                 <Route path="/pokopia/colegas" element={<><Seo title="Calculadora de colegas de casa do Pokopia" description="Veja quais Pokémon combinam mais com o seu e monte casas em Pokémon Pokopia pelas preferências em comum." path="/pokopia/colegas" /><PokopiaRoommates /></>} />
                 <Route path="/pokopia/mapa" element={<><Seo title="Mapa do Pokopia" description="Mapa interativo de Pokémon Pokopia com receitas, bancadas, Centros Pokémon, diários e itens colecionáveis de cada área." path="/pokopia/mapa" /><PokopiaMap /></>} />
                 <Route path="/lets-go" element={<LetsGo />} />

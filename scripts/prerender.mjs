@@ -113,7 +113,7 @@ function write(path, html) {
   writeFileSync(join(dir, 'index.html'), html, 'utf-8');
 }
 
-const urls = ['/', '/detonados', '/team', '/iv-calculator', '/pokopia', '/pokopia/habitats', '/pokopia/pokemon', '/pokopia/mapa', '/pokopia/colegas', '/pokopia/moradia', '/pokopia/craft', '/pokopia/receitas', '/pokopia/onde-encontrar', '/pokopia/especialidades', '/quiz', '/memory-game'];
+const urls = ['/', '/detonados', '/team', '/iv-calculator', '/pokopia', '/pokopia/habitats', '/pokopia/pokemon', '/pokopia/mapa', '/pokopia/colegas', '/pokopia/moradia', '/pokopia/craft', '/pokopia/receitas', '/pokopia/onde-encontrar', '/pokopia/especialidades', '/pokopia/ilhas-dos-sonhos', '/pokopia/carimbos', '/pokopia/novidades', '/quiz', '/memory-game'];
 const catalogPath = join(root, 'public', 'detonados', 'guides.json');
 const catalog = existsSync(catalogPath) ? JSON.parse(readFileSync(catalogPath, 'utf-8')) : [];
 
@@ -184,6 +184,9 @@ const simple = {
   'pokopia/receitas': { title: 'Receitas de culinária do Pokopia', description: 'As 34 receitas de culinária de Pokémon Pokopia, com ingredientes, ajudantes e o movimento que cada prato fortalece.', h1: 'Receitas de culinária do Pokopia' },
   'pokopia/moradia': { title: 'Calculadora de moradia do Pokopia', description: 'Agrupe os seus Pokémon em casas de Pokémon Pokopia para maximizar as preferências em comum.', h1: 'Calculadora de moradia do Pokopia' },
   'pokopia/especialidades': { title: 'Guia de especialidades do Pokopia', description: 'Encontre os Pokémon ajudantes de Pokémon Pokopia por especialidade e por região.', h1: 'Guia de especialidades do Pokopia' },
+  'pokopia/ilhas-dos-sonhos': { title: 'Dream Islands e lendários do Pokopia', description: 'Como visitar as Dream Islands em Pokémon Pokopia, o que cada boneco libera e como conseguir os lendários.', h1: 'Dream Islands e lendários do Pokopia' },
+  'pokopia/novidades': { title: 'Novidades e códigos do Pokopia', description: 'Códigos de Mystery Gift, evento atual e as novidades mais recentes de Pokémon Pokopia.', h1: 'Novidades e códigos do Pokopia' },
+  'pokopia/carimbos': { title: 'Carimbos do Pokopia', description: 'Como funciona a cartela de carimbos de Pokémon Pokopia e quantas Life Coins cada carimbo vale.', h1: 'Carimbos do Pokopia' },
   'pokopia/pokemon': { title: 'Pokémon do Pokopia', description: 'Lista dos Pokémon de Pokémon Pokopia e os habitats onde cada um aparece.', h1: 'Pokémon do Pokopia' },
   'lets-go': { title: "Pokédex de Let's Go Pikachu e Eevee", description: 'Pokédex de Kanto de Pokémon Let\'s Go Pikachu e Let\'s Go Eevee, com os 151 Pokémon, Meltan e Melmetal e onde encontrar cada um no jogo.', h1: "Pokédex de Let's Go Pikachu e Eevee" },
   'lets-go/catch-combo': { title: "Catch Combo em Let's Go Pikachu e Eevee", description: "Como funciona o Catch Combo em Pokémon Let's Go: o que mantém e o que quebra, e os bônus de IVs, shiny, spawns raros, Candy e experiência.", h1: "Catch Combo em Let's Go Pikachu e Eevee" },

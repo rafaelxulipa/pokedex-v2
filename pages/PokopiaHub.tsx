@@ -12,6 +12,7 @@ interface Tool {
 }
 
 const TOOLS: Tool[] = [
+  { to: '/pokopia/novidades', title: 'Novidades e códigos', description: 'Códigos de Mystery Gift, evento do Delibird e o que chegou na última atualização.', tag: 'Novidade', mon: 225, accent: 'text-rose-500' },
   { to: '/pokopia/habitats', title: 'Habitats', description: 'Os 252 habitats com os itens para montar e os Pokémon que cada um atrai, incluindo Bubbly Basin e eventos.', tag: 'Ferramenta', mon: 132, accent: 'text-green-600 dark:text-green-400' },
   { to: '/pokopia/pokemon', title: 'Lista de Pokémon', description: 'Todos os Pokémon encontrados nos habitats e onde atraí-los.', tag: 'Ferramenta', mon: 25, accent: 'text-green-600 dark:text-green-400' },
   { to: '/pokopia/onde-encontrar', title: 'Onde encontrar', description: 'Habitat, raridade, horário e clima para atrair cada Pokémon.', tag: 'Ferramenta', mon: 52, accent: 'text-green-600 dark:text-green-400' },
@@ -21,6 +22,8 @@ const TOOLS: Tool[] = [
   { to: '/pokopia/especialidades', title: 'Guia de especialidades', description: 'Encontre os ajudantes por especialidade e região.', tag: 'Ferramenta', mon: 123, accent: 'text-green-600 dark:text-green-400' },
   { to: '/pokopia/colegas', title: 'Colegas de casa', description: 'Veja quais Pokémon combinam mais com o seu e monte casas pelas preferências em comum.', tag: 'Ferramenta', mon: 4, accent: 'text-green-600 dark:text-green-400' },
   { to: '/pokopia/mapa', title: 'Mapa interativo', description: '438 pontos em 7 áreas: receitas, bancadas, Centros Pokémon, diários e itens colecionáveis.', tag: 'Ferramenta', mon: 52, accent: 'text-green-600 dark:text-green-400' },
+  { to: '/pokopia/ilhas-dos-sonhos', title: 'Dream Islands e lendários', description: 'O que cada boneco libera nas ilhas e como conseguir os Pokémon lendários.', tag: 'Guia', mon: 425, accent: 'text-orange-500' },
+  { to: '/pokopia/carimbos', title: 'Carimbos', description: 'Como funciona a cartela semanal e quantas Life Coins cada carimbo vale.', tag: 'Guia', mon: 235, accent: 'text-orange-500' },
   { to: '/detonados/pokopia', title: 'Detonado', description: 'Passo a passo em português: cinco cidades, desafio de recrutamento e pós-game.', tag: 'Guia', mon: 1, accent: 'text-orange-500' },
 ];
 

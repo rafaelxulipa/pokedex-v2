@@ -4,6 +4,7 @@ import { ChevronLeft } from 'lucide-react';
 import { fetchAllPokemonNames } from '../services/pokeApi';
 import { artworkUrl, idFromUrl } from '../utils/pokemon';
 import { HABITAT_COLORS, HABITAT_PT, PREF_PT, RoommateData, SPECIALTY_PT } from '../utils/roommates';
+import { LITTER_DROPS, SPECIALTY_DESC } from '../utils/pokopiaExtras';
 import Loader from '../components/Loader';
 
 const PokopiaSpecialties: React.FC = () => {
@@ -90,6 +91,8 @@ const PokopiaSpecialties: React.FC = () => {
             </select>
           </div>
 
+          {SPECIALTY_DESC[specialty] && <p className="-mt-2 mb-4 text-sm text-gray-500 dark:text-gray-400">{SPECIALTY_DESC[specialty]}</p>}
+
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((p) => (
               <div key={p.n} className="flex items-center gap-3 rounded-2xl bg-white dark:bg-dark-card border border-gray-100 dark:border-gray-800 p-3">
@@ -100,6 +103,9 @@ const PokopiaSpecialties: React.FC = () => {
                     <span className="px-1.5 rounded text-[10px] font-extrabold uppercase text-gray-900" style={{ backgroundColor: HABITAT_COLORS[p.h] }}>{HABITAT_PT[p.h]}</span>
                     <span className="truncate">{p.r === 'Event Pokémon' ? 'Eventos' : p.r}</span>
                   </div>
+                  {specialty === 'Litter' && LITTER_DROPS[p.n] && (
+                    <div className="text-xs font-bold text-green-700 dark:text-green-400 truncate">Larga: {LITTER_DROPS[p.n]}</div>
+                  )}
                   {p.sp.length > 1 && (
                     <div className="text-[11px] text-gray-400 truncate">Também: {p.sp.filter((s) => s !== specialty).map((s) => SPECIALTY_PT[s] ?? s).join(', ')}</div>
                   )}
