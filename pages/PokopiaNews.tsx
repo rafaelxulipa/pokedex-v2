@@ -83,7 +83,8 @@ const PokopiaNews: React.FC = () => {
         ))}
       </div>
       <p className={`mt-4 ${TEXT}`}>
-        <strong>Habitats novos:</strong> {DAZZLING_HABITATS.join(', ')}.
+        <strong>Habitats novos:</strong> {DAZZLING_HABITATS.join(', ')}. Veja os itens de cada um em{' '}
+        <Link to="/pokopia/habitats" className="underline hover:text-green-600">Habitats</Link>.
       </p>
 
       <p className="mt-10 text-xs text-center text-gray-400">

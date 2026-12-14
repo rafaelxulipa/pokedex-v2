@@ -10,12 +10,13 @@ export interface PokopiaMon {
   form?: string;
 }
 
-export type PokopiaGroup = 'main' | 'basin' | 'event';
+export type PokopiaGroup = 'main' | 'basin' | 'event' | 'dazzling';
 
 export const GROUP_LABELS: Record<PokopiaGroup, string> = {
   main: 'Jogo base',
   basin: 'Bubbly Basin',
   event: 'Eventos',
+  dazzling: 'Dazzling Decorations',
 };
 
 export interface PokopiaHabitat {
@@ -56,7 +57,7 @@ export const formatHabitatId = (id: number) => `#${String(id).padStart(3, '0')}`
 
 // "#012" for the main game, "Basin #05" / "Evento #3" for the others
 export const habitatLabel = (h: PokopiaHabitat): string =>
-  h.group === 'main' ? formatHabitatId(h.no) : `${h.group === 'basin' ? 'Basin' : 'Evento'} #${h.no}`;
+  h.group === 'main' ? formatHabitatId(h.no) : `${{ basin: 'Basin', event: 'Evento', dazzling: 'Dazzling' }[h.group]} #${h.no}`;
 
 export const normalizeSearch = (text: string) =>
   text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();

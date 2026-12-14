@@ -83,6 +83,7 @@ export const SPECIALTY_PT: Record<string, string> = {
   Fly: 'Voar', Gather: 'Reunir', 'Gather Honey': 'Coletar mel', Generate: 'Gerar energia', Grow: 'Cultivar', Hype: 'Animar',
   Illuminate: 'Iluminar', Litter: 'Espalhar', Paint: 'Pintar', Party: 'Festa', Rarify: 'Raridade', Recycle: 'Reciclar',
   Scrub: 'Esfregar', Search: 'Procurar', Storage: 'Armazenar', Teleport: 'Teleporte', Trade: 'Trocar', Transform: 'Transformar',
+  Trendsetting: 'Moda',
   Water: 'Regar', Yawn: 'Bocejar',
 };
 

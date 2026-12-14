@@ -38,7 +38,7 @@ const PokopiaHabitats: React.FC = () => {
 
   const results = useMemo(() => (data ? data.habitats.filter((h) => h.group === group && habitatMatches(h, search)) : []), [data, search, group]);
   const counts = useMemo(() => {
-    const c: Record<PokopiaGroup, number> = { main: 0, basin: 0, event: 0 };
+    const c: Record<PokopiaGroup, number> = { main: 0, basin: 0, event: 0, dazzling: 0 };
     data?.habitats.forEach((h) => c[h.group]++);
     return c;
   }, [data]);

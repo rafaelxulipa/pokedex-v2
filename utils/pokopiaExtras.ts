@@ -6,17 +6,18 @@ export const LITTER_DROPS: Record<string, string> = Object.fromEntries(
       ['Leaf', ['Venusaur', 'Vileplume']],
       ['Vine Rope', ['Bellsprout', 'Weepinbell', 'Tangela', 'Tangrowth', 'Snivy', 'Servine', 'Serperior']],
       ['Sturdy Stick', ['Cacturne']],
-      ['Honey', ['Combee']],
+      ['Honey', ['Combee', 'Butterfree']],
       ['Small Log', ['Haxorus']],
       ['Nonburnable Garbage', ['Grimer', 'Muk', 'Garbodor', 'Dhelmise']],
       ['Stone', ['Blissey', 'Rampardos', 'Bastiodon', 'Tyrantrum', 'Aurorus']],
-      ['Twine', ['Spinarak', 'Ariados', 'Larvesta', 'Volcarona']],
+      ['Twine', ['Caterpie', 'Metapod', 'Spinarak', 'Ariados', 'Larvesta', 'Volcarona']],
       ['Fluff', ['Mareep', 'Flaaffy', 'Swablu', 'Altaria', 'Jumpluff']],
       ['Squishy Clay', ['Paldean Wooper', 'Clodsire', 'Trapinch']],
       ['Iron Ore', ['Glimmet', 'Glimmora']],
       ['Stardust', ['Jirachi']],
       ['Seashell', ['Shellder', 'Cloyster']],
       ['Black Paint', ['Seadra', 'Kingdra']],
+      ['White Paint', ['Milcery']],
     ] as [string, string[]][]
   ).flatMap(([item, mons]) => mons.map((mon) => [mon, item]))
 );
@@ -52,6 +53,7 @@ export const SPECIALTY_DESC: Record<string, string> = {
   Teleport: 'Teleporta você até o Pokémon que está procurando.',
   Trade: 'Troca itens com você no caixa.',
   Transform: 'Melhora os movimentos do Ditto.',
+  Trendsetting: 'Mostra acessórios na loja e avalia fotos estilosas.',
   Water: 'Rega campos e plantas próximas com uma bacia cheia.',
   Yawn: 'Informa o nível de umidade.',
 };

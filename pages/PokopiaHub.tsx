@@ -13,7 +13,7 @@ interface Tool {
 
 const TOOLS: Tool[] = [
   { to: '/pokopia/novidades', title: 'Novidades e códigos', description: 'Códigos de Mystery Gift, evento do Delibird e o que chegou na última atualização.', tag: 'Novidade', mon: 225, accent: 'text-rose-500' },
-  { to: '/pokopia/habitats', title: 'Habitats', description: 'Os 252 habitats com os itens para montar e os Pokémon que cada um atrai, incluindo Bubbly Basin e eventos.', tag: 'Ferramenta', mon: 132, accent: 'text-green-600 dark:text-green-400' },
+  { to: '/pokopia/habitats', title: 'Habitats', description: 'Os 275 habitats com os itens para montar e os Pokémon que cada um atrai, incluindo eventos e DLCs.', tag: 'Ferramenta', mon: 132, accent: 'text-green-600 dark:text-green-400' },
   { to: '/pokopia/pokemon', title: 'Lista de Pokémon', description: 'Todos os Pokémon encontrados nos habitats e onde atraí-los.', tag: 'Ferramenta', mon: 25, accent: 'text-green-600 dark:text-green-400' },
   { to: '/pokopia/onde-encontrar', title: 'Onde encontrar', description: 'Habitat, raridade, horário e clima para atrair cada Pokémon.', tag: 'Ferramenta', mon: 52, accent: 'text-green-600 dark:text-green-400' },
   { to: '/pokopia/receitas', title: 'Receitas de culinária', description: 'Ingredientes, sabor e o movimento que cada prato fortalece.', tag: 'Ferramenta', mon: 820, accent: 'text-green-600 dark:text-green-400' },

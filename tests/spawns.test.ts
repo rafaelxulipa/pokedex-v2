@@ -6,8 +6,8 @@ const { spawns }: { spawns: Spawn[] } = JSON.parse(readFileSync('public/pokopia/
 const habitats = JSON.parse(readFileSync('public/pokopia/habitats.json', 'utf-8')).habitats;
 
 describe('spawn data', () => {
-  it('has 456 spawn points pointing to real habitats', () => {
-    expect(spawns).toHaveLength(456);
+  it('has 485 spawn points pointing to real habitats', () => {
+    expect(spawns).toHaveLength(485);
     spawns.forEach((s) => {
       expect(s.m).toMatch(/^[01]{7}$/);
       expect(habitats[s.h - 1]).toBeTruthy();

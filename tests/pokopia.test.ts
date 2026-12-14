@@ -5,11 +5,12 @@ import { formatHabitatId, habitatMatches, PokopiaData } from '../utils/pokopia';
 const data: PokopiaData = JSON.parse(readFileSync('public/pokopia/habitats.json', 'utf-8'));
 
 describe('pokopia data', () => {
-  it('has the 252 habitats in order', () => {
-    expect(data.habitats).toHaveLength(252);
+  it('has the 275 habitats in order', () => {
+    expect(data.habitats).toHaveLength(275);
     expect(data.habitats.filter((h) => h.group === 'main')).toHaveLength(209);
     expect(data.habitats.filter((h) => h.group === 'basin')).toHaveLength(36);
-    expect(data.habitats.filter((h) => h.group === 'event')).toHaveLength(7);
+    expect(data.habitats.filter((h) => h.group === 'event')).toHaveLength(13);
+    expect(data.habitats.filter((h) => h.group === 'dazzling')).toHaveLength(17);
     data.habitats.forEach((h, i) => expect(h.id).toBe(i + 1));
   });
 
@@ -48,8 +49,10 @@ describe('habitatImage', () => {
     expect(habitatImage('Café space')).toBe('/pokopia/habitats/cafe-space.webp');
   });
 
-  it('has an image for every habitat except the unlisted ones', () => {
-    const missing = data.habitats.filter((h) => !existsSync(`public${habitatImage(h.name)}`));
+  // Event #8 onwards and the Dazzling Decorations habitats have no artwork yet.
+  it('has an image for every habitat that has artwork', () => {
+    const hasArt = data.habitats.filter((h) => h.group !== 'dazzling' && !(h.group === 'event' && h.no > 7));
+    const missing = hasArt.filter((h) => !existsSync(`public${habitatImage(h.name)}`));
     expect(missing).toEqual([]);
   });
 });

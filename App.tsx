@@ -2,9 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, NavLink, Navigate, useLocation } from 'react-router-dom';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { GlobalProvider, useGlobal } from './context/GlobalContext';
-import { Youtube } from 'lucide-react';
-import { YOUTUBE_URL } from './components/YoutubePromo';
-import ManagedBy from './components/ManagedBy';
+import Footer from './components/Footer';
 import Home from './pages/Home';
 import PokemonDetails from './pages/PokemonDetails';
 import Compare from './pages/Compare';
@@ -210,33 +208,6 @@ const LegacyHashRedirect: React.FC = () => {
   }
   return null;
 };
-
-const Footer: React.FC = () => {
-    const { t } = useGlobal();
-    return (
-        <footer className="py-12 mt-auto text-center border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-dark-card transition-colors">
-            <p className="text-gray-500 dark:text-gray-400 text-sm font-medium">
-                © {new Date().getFullYear()} Rotom Pokedex. <span className="text-red-500">♥</span> {t.footer}
-            </p>
-            <a
-                href={YOUTUBE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-3 text-sm font-semibold text-red-600 dark:text-red-400 hover:underline"
-            >
-                <Youtube size={18} /> Lives de Pokémon FireRed no YouTube
-            </a>
-            <div className="mt-3">
-                <Link to="/lets-go" className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
-                    Pokédex de Let's Go Pikachu e Eevee
-                </Link>
-            </div>
-            <div className="mt-6">
-                <ManagedBy />
-            </div>
-        </footer>
-    );
-}
 
 const App: React.FC = () => {
   return (
