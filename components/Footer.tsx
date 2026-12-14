@@ -40,8 +40,8 @@ const Footer: React.FC = () => {
     <footer className="mt-auto bg-white dark:bg-dark-card border-t border-gray-100 dark:border-gray-800 transition-colors">
       <div className="h-1 bg-linear-to-r from-red-500 via-amber-400 to-blue-500" />
       <div className="container mx-auto max-w-6xl px-4">
-        <div className="grid gap-10 py-12 sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
-          <div className="sm:col-span-3 lg:col-span-1">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:grid-cols-3 sm:gap-10 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Link to="/" className="inline-flex items-center gap-2">
               <img src="/pokeball.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
               <span className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
 import { artworkUrl } from '../utils/pokemon';
-import { activeCodes, DAZZLING_HABITATS, DAZZLING_POKEMON, DELIBIRD_REWARDS, NEWS_CHECKED } from '../utils/pokopiaExtras';
+import { activeCodes, DAZZLING_HABITATS, DAZZLING_POKEMON, DELIBIRD_REWARDS, delibirdPhase, NEWS_CHECKED, todayIso } from '../utils/pokopiaExtras';
 
 const CARD = 'rounded-2xl bg-white dark:bg-dark-card border border-gray-100 dark:border-gray-800 p-4';
 const H2 = 'mt-10 mb-3 text-xl font-extrabold text-gray-800 dark:text-white';
@@ -11,8 +11,9 @@ const TEXT = 'text-sm text-gray-500 dark:text-gray-400';
 const formatDate = (iso: string) => iso.split('-').reverse().join('/');
 
 const PokopiaNews: React.FC = () => {
-  const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD in local time
+  const today = todayIso();
   const codes = activeCodes(today);
+  const phase = delibirdPhase(today);
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
@@ -39,29 +40,41 @@ const PokopiaNews: React.FC = () => {
         ))}
       </div>
 
-      <h2 className={H2}>Evento: Delibird's Gift Swap</h2>
-      <div className={`${CARD} flex gap-4`}>
-        <img src={artworkUrl(225)} alt="Delibird" width={96} height={96} className="h-24 w-24 shrink-0 object-contain" />
-        <div className={`space-y-2 ${TEXT}`}>
-          <p>
-            <strong>Parte 1, de 11/12 a 26/12/2026:</strong> pegue caixas brancas e vermelhas nas{' '}
-            <Link to="/pokopia/ilhas-dos-sonhos" className="underline hover:text-green-600">Dream Islands</Link> e troque as brancas com Delibird. Fazer uma
-            festa rende um bolo para Delibird, que dá um item para a parte 2.
-          </p>
-          <p>
-            <strong>Parte 2, de 26/12/2026 a 10/01/2027:</strong> caixas vermelhas valem itens de Ano Novo e uma festa especial libera os fogos da virada.
-          </p>
-        </div>
-      </div>
-      <h3 className="mt-4 mb-2 font-extrabold text-gray-800 dark:text-gray-100">Trocas da parte 1</h3>
-      <ul className="grid gap-x-6 sm:grid-cols-2">
-        {DELIBIRD_REWARDS.map((r) => (
-          <li key={r.item} className="flex justify-between gap-3 border-b border-gray-100 dark:border-gray-800 py-1.5 text-sm">
-            <span className="text-gray-700 dark:text-gray-200">{r.qty ? `${r.qty}x ` : ''}{r.item}</span>
-            <span className="shrink-0 font-bold text-gray-400">{r.cost} caixas</span>
-          </li>
-        ))}
-      </ul>
+      {(phase === 'part1' || phase === 'part2') && (
+        <>
+          <h2 className={H2}>Evento: Delibird's Gift Swap</h2>
+          <div className={`${CARD} flex gap-4`}>
+            <img src={artworkUrl(225)} alt="Delibird" width={96} height={96} className="h-24 w-24 shrink-0 object-contain" />
+            <div className={`space-y-2 ${TEXT}`}>
+              {phase === 'part1' && (
+                <p>
+                  <strong>Parte 1, de 11/12 a 26/12/2026:</strong> pegue caixas brancas e vermelhas nas{' '}
+                  <Link to="/pokopia/ilhas-dos-sonhos" className="underline hover:text-green-600">Dream Islands</Link> e troque as brancas com Delibird.
+                  Fazer uma festa rende um bolo para Delibird, que dá um item para a parte 2.
+                </p>
+              )}
+              <p>
+                <strong>Parte 2, de 26/12/2026 a 10/01/2027:</strong> caixas vermelhas das{' '}
+                <Link to="/pokopia/ilhas-dos-sonhos" className="underline hover:text-green-600">Dream Islands</Link> valem itens de Ano Novo e uma festa
+                especial libera os fogos da virada.
+              </p>
+            </div>
+          </div>
+        </>
+      )}
+      {phase === 'part1' && (
+        <>
+          <h3 className="mt-4 mb-2 font-extrabold text-gray-800 dark:text-gray-100">Trocas da parte 1</h3>
+          <ul className="grid gap-x-6 sm:grid-cols-2">
+            {DELIBIRD_REWARDS.map((r) => (
+              <li key={r.item} className="flex justify-between gap-3 border-b border-gray-100 dark:border-gray-800 py-1.5 text-sm">
+                <span className="text-gray-700 dark:text-gray-200">{r.qty ? `${r.qty}x ` : ''}{r.item}</span>
+                <span className="shrink-0 font-bold text-gray-400">{r.cost} caixas</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       <h2 className={H2}>Versão 3.0.0 (09/12/2026)</h2>
       <ul className={`list-disc space-y-1 pl-5 ${TEXT}`}>

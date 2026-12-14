@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { activeCodes, DREAM_ISLANDS, LITTER_DROPS, MOSSLAX_BOOSTS, SPECIALTY_DESC } from '../utils/pokopiaExtras';
+import { activeCodes, delibirdPhase, DREAM_ISLANDS, LITTER_DROPS, MOSSLAX_BOOSTS, SPECIALTY_DESC } from '../utils/pokopiaExtras';
 import type { RoommateData } from '../utils/roommates';
 
 const roommates: RoommateData = JSON.parse(readFileSync('public/pokopia/roommates.json', 'utf-8'));
@@ -24,6 +24,12 @@ describe('pokopia extras', () => {
     const codes = (day: string) => activeCodes(day).map((c) => c.code);
     expect(codes('2027-01-07')).toContain('CELEBRATE30TH');
     expect(codes('2027-01-08')).not.toContain('CELEBRATE30TH');
+  });
+
+  it('moves the Delibird event through its parts by date', () => {
+    expect(['2026-12-10', '2026-12-11', '2026-12-25', '2026-12-26', '2027-01-10', '2027-01-11'].map(delibirdPhase)).toEqual([
+      'before', 'part1', 'part1', 'part2', 'part2', 'ended',
+    ]);
   });
 
   it('gives each legendary to a single island', () => {

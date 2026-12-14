@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { artworkUrl } from '../utils/pokemon';
+import { delibirdPhase, todayIso } from '../utils/pokopiaExtras';
 
 interface Tool {
   to?: string;
@@ -11,8 +12,10 @@ interface Tool {
   accent: string; // tailwind text color for the tag
 }
 
+const EVENT_ON = ['part1', 'part2'].includes(delibirdPhase(todayIso()));
+
 const TOOLS: Tool[] = [
-  { to: '/pokopia/novidades', title: 'Novidades e códigos', description: 'Códigos de Mystery Gift, evento do Delibird e o que chegou na última atualização.', tag: 'Novidade', mon: 225, accent: 'text-rose-500' },
+  { to: '/pokopia/novidades', title: 'Novidades e códigos', description: `Códigos de Mystery Gift${EVENT_ON ? ', evento do Delibird' : ''} e o que chegou na última atualização.`, tag: 'Novidade', mon: 225, accent: 'text-rose-500' },
   { to: '/pokopia/habitats', title: 'Habitats', description: 'Os 275 habitats com os itens para montar e os Pokémon que cada um atrai, incluindo eventos e DLCs.', tag: 'Ferramenta', mon: 132, accent: 'text-green-600 dark:text-green-400' },
   { to: '/pokopia/pokemon', title: 'Lista de Pokémon', description: 'Todos os Pokémon encontrados nos habitats e onde atraí-los.', tag: 'Ferramenta', mon: 25, accent: 'text-green-600 dark:text-green-400' },
   { to: '/pokopia/onde-encontrar', title: 'Onde encontrar', description: 'Habitat, raridade, horário e clima para atrair cada Pokémon.', tag: 'Ferramenta', mon: 52, accent: 'text-green-600 dark:text-green-400' },

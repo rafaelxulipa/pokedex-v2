@@ -123,6 +123,17 @@ export const GIFT_CODES: GiftCode[] = [
 
 export const activeCodes = (today: string): GiftCode[] => GIFT_CODES.filter((c) => c.until >= today);
 
+export const todayIso = (): string => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD in local time
+
+export type DelibirdPhase = 'before' | 'part1' | 'part2' | 'ended';
+
+// Part 2 starts on the day part 1 ends, so that day already counts as part 2.
+export const delibirdPhase = (today: string): DelibirdPhase => {
+  if (today < '2026-12-11') return 'before';
+  if (today < '2026-12-26') return 'part1';
+  return today <= '2027-01-10' ? 'part2' : 'ended';
+};
+
 export const DELIBIRD_REWARDS: { item: string; cost: number; qty?: number }[] = [
   { item: 'Snowflake party cooking pot', cost: 10 },
   { item: 'Jukebox', cost: 10 },
