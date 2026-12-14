@@ -74,6 +74,8 @@ export const habitatMatches = (h: PokopiaHabitat, term: string): boolean => {
 };
 
 export const HABITAT_ART_SOURCE = 'https://www.poketools.com/pokopia-habitats';
+// Artwork for the Dazzling Decorations habitats and "Present delivery"
+export const SEREBII_ART_SOURCE = 'https://serebii.net/pokemonpokopia/habitats.shtml';
 
 // Habitat illustration: /pokopia/habitats/<name-as-slug>.webp
 export const habitatImage = (name: string): string => {

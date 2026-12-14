@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Search, Home, ChevronLeft } from 'lucide-react';
 import { fetchAllPokemonNames } from '../services/pokeApi';
 import { artworkUrl, idFromUrl } from '../utils/pokemon';
-import { GROUP_LABELS, HABITAT_ART_SOURCE, habitatImage, habitatLabel, habitatMatches, loadPokopiaData, PokopiaData, PokopiaGroup } from '../utils/pokopia';
+import { GROUP_LABELS, HABITAT_ART_SOURCE, SEREBII_ART_SOURCE, habitatImage, habitatLabel, habitatMatches, loadPokopiaData, PokopiaData, PokopiaGroup } from '../utils/pokopia';
 import Loader from '../components/Loader';
 
 const PAGE = 30;
@@ -161,7 +161,8 @@ const PokopiaHabitats: React.FC = () => {
           {results.length === 0 && <p className="text-center text-gray-400 py-10">Nenhum habitat encontrado.</p>}
           <p className="mt-10 text-xs text-center text-gray-400">
             Ilustrações dos habitats:{' '}
-            <a className="underline" href={HABITAT_ART_SOURCE} target="_blank" rel="noopener noreferrer">poketools.com</a>. Imagens e nomes pertencem a seus respectivos donos.
+            <a className="underline" href={HABITAT_ART_SOURCE} target="_blank" rel="noopener noreferrer">poketools.com</a> e{' '}
+            <a className="underline" href={SEREBII_ART_SOURCE} target="_blank" rel="noopener noreferrer">serebii.net</a>. Imagens e nomes pertencem a seus respectivos donos.
           </p>
         </>
       )}

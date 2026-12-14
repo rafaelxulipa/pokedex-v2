@@ -49,10 +49,8 @@ describe('habitatImage', () => {
     expect(habitatImage('Café space')).toBe('/pokopia/habitats/cafe-space.webp');
   });
 
-  // Event #8 onwards and the Dazzling Decorations habitats have no artwork yet.
-  it('has an image for every habitat that has artwork', () => {
-    const hasArt = data.habitats.filter((h) => h.group !== 'dazzling' && !(h.group === 'event' && h.no > 7));
-    const missing = hasArt.filter((h) => !existsSync(`public${habitatImage(h.name)}`));
+  it('has an image for every habitat', () => {
+    const missing = data.habitats.filter((h) => !existsSync(`public${habitatImage(h.name)}`));
     expect(missing).toEqual([]);
   });
 });

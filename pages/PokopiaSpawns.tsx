@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, Search, Sun, Cloud, CloudRain, Clock } from 'lucide-react';
 import { fetchAllPokemonNames } from '../services/pokeApi';
 import { artworkUrl, idFromUrl } from '../utils/pokemon';
-import { habitatImage, habitatLabel, PokopiaData } from '../utils/pokopia';
+import { HABITAT_ART_SOURCE, habitatImage, habitatLabel, PokopiaData, SEREBII_ART_SOURCE } from '../utils/pokopia';
 import { RoommateData } from '../utils/roommates';
 import { describeConditions, RARITY_PT, Spawn, SpawnFilter, spawnMatches, TIMES, timeIndexNow, WEATHERS } from '../utils/spawns';
 import Loader from '../components/Loader';
@@ -220,7 +220,9 @@ const PokopiaSpawns: React.FC = () => {
 
       <p className="mt-10 text-xs text-center text-gray-400">
         Pontos de spawn:{' '}
-        <a className="underline" href="https://www.poketools.com/pokopia-spawn-finder" target="_blank" rel="noopener noreferrer">poketools.com</a>. Nomes em inglês, como no jogo.
+        <a className="underline" href="https://www.poketools.com/pokopia-spawn-finder" target="_blank" rel="noopener noreferrer">poketools.com</a>. Ilustrações dos habitats:{' '}
+        <a className="underline" href={HABITAT_ART_SOURCE} target="_blank" rel="noopener noreferrer">poketools.com</a> e{' '}
+        <a className="underline" href={SEREBII_ART_SOURCE} target="_blank" rel="noopener noreferrer">serebii.net</a>. Nomes em inglês, como no jogo.
       </p>
     </div>
   );

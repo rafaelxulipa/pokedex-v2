@@ -67,7 +67,7 @@ const PokopiaHub: React.FC = () => (
       <div className="relative container mx-auto px-4 py-12 max-w-6xl">
         <p className="mb-2 text-xs font-bold uppercase tracking-widest text-green-100/80">Início / Pokopia</p>
         <h1 className="text-4xl sm:text-5xl font-extrabold text-white">
-          Pokopia <span className="text-green-200">Tools</span>
+          Central <span className="text-green-200">Pokopia</span>
         </h1>
         <p className="mt-3 max-w-xl text-green-50/90">Habitats, Pokémon e detonado em português para reconstruir as cidades de Pokémon Pokopia.</p>
       </div>
