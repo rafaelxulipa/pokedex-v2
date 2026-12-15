@@ -43,25 +43,44 @@ const PokopiaDreamIslands: React.FC = () => (
     </p>
     <ol className={`${CARD} list-decimal space-y-2 pl-9 text-sm text-gray-600 dark:text-gray-300`}>
       <li>
+        <strong>Prepare o Rock Smash.</strong> Coma um Hamburger Steak antes de entrar, porque ele reforça o Rock Smash e você precisa disso para quebrar os
+        blocos que fecham o lendário.
+      </li>
+      <li>
         <strong>Confira se ele está lá.</strong> Assim que chegar, abra a Pokédex e filtre por &quot;Nesta área&quot; (In this area). Normalmente só aparecem Ditto e
         Drifloon. Se houver uma entrada extra com interrogação ou silhueta, tem um lendário na ilha hoje.
       </li>
       <li>
-        <strong>Ache a sala subterrânea.</strong> Ela fica perto do centro da ilha e é fechada por blocos diferentes do terreno (gelo, rocha de lava e
-        similares). Quebre os blocos com Rock Smash.
+        <strong>Entre nas cavernas do centro.</strong> O lendário sempre fica no sistema de cavernas do meio da ilha. Siga os caminhos para baixo até achar uma
+        área fechada por blocos diferentes do resto (veja a lista abaixo) e quebre com Rock Smash.
       </li>
       <li>
-        <strong>Converse com o Pokémon.</strong> Ele é registrado na Pokédex e pede para ir com você. Aceite e o Drifloon leva vocês dois de volta para casa.
+        <strong>Converse com ele.</strong> O Pokémon é registrado na Pokédex e passa a seguir você. Pegue também os 3 Rare Pokémetal que ficam atrás dele e
+        volte para o Drifloon para sair da ilha.
       </li>
       <li>
-        <strong>Coloque ele em uma casa ou habitat.</strong> Depois de trazido, ele pode morar em uma casa ou em um habitat seu. As fontes divergem sobre
-        qual é a exigência exata, então se ele aparecer como &quot;sem casa&quot;, tente uma casa vazia.
+        <strong>Coloque ele em um habitat.</strong> De volta à sua cidade, ele pode morar em qualquer habitat que você construir.
       </li>
     </ol>
+    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      {[
+        ['Raikou', 'Ilha do oceano (boneco Pikachu). Procure uma área com blocos de aço e algumas frestas na parede.'],
+        ['Entei', 'Ilha vulcânica (boneco Arcanine). No centro da montanha, um canto fechado por Lava Blocks.'],
+        ['Suicune', 'Ilha do deserto (boneco Eevee). Siga as cavernas até achar Ice, que é raro, e quebre para chegar nele.'],
+        ['Mewtwo', 'Ilha do céu (boneco Dragonite). Há duas entradas no centro. Procure uma seção de aço que parece uma jaula.'],
+      ].map(([name, tip]) => (
+        <div key={name} className={`${CARD} text-sm`}>
+          <h3 className="font-extrabold text-gray-800 dark:text-gray-100">{name}</h3>
+          <p className="mt-1 text-gray-500 dark:text-gray-400">{tip}</p>
+        </div>
+      ))}
+    </div>
     <ul className="mt-3 list-disc space-y-1 pl-6 text-sm text-gray-500 dark:text-gray-400">
-      <li>Encontrar o Raikou na história, em Bleak Beach, só registra ele na Pokédex. Para ele morar com você, é preciso fazer amizade na ilha do boneco Pikachu.</li>
-      <li>Você só visita uma ilha por dia, e ela muda às 5h do relógio do console. Se o lendário não veio, tente de novo no dia seguinte.</li>
-      <li>O que você deixa na ilha se perde. Leve o que for guardar antes de voltar.</li>
+      <li>Os bonecos Pikachu e Eevee aparecem em Bleak Beach, e todos podem ser comprados no Pokémon Center de Palette Town conforme o nível do ambiente sobe. Também podem estar em pontos brilhantes no chão.</li>
+      <li>A Dream Island libera já na história de Withered Wasteland, mas você só consegue trazer o lendário depois de ter Cozinha e Hamburger Steak.</li>
+      <li>Com Raikou, Entei e Suicune como amigos você ganha a receita do Clear Bell, usada para chamar o Ho-Oh.</li>
+      <li>Encontrar o Raikou na história, em Bleak Beach, só registra ele na Pokédex. Para ele morar com você, é preciso fazer amizade na ilha do boneco Pikachu. O mesmo vale para o Mewtwo, que você encontra no fim de Sparkling Skylands.</li>
+      <li>Você só visita uma ilha por dia, e ela muda às 5h do relógio do console. Se o lendário não veio, tente de novo no dia seguinte. O que você deixa na ilha se perde.</li>
       <li>Phione (boneco Starmie) e Cresselia (boneco Butterfree) dependem das DLCs indicadas nos cards acima.</li>
     </ul>
 
