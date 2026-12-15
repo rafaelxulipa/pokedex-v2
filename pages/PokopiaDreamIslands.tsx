@@ -31,10 +31,39 @@ const PokopiaDreamIslands: React.FC = () => (
             {i.legendary && <p className="mt-1 text-sm font-bold text-green-700 dark:text-green-400">Pode aparecer: {i.legendary.name}</p>}
             {i.dlc && <p className="mt-1 text-xs text-gray-400">Requer a DLC {i.dlc}</p>}
           </div>
-          {i.legendary && <img src={artworkUrl(i.legendary.id)} alt="" loading="lazy" width={72} height={72} className="h-18 w-18 object-contain" />}
+          {i.mon && <img src={artworkUrl(i.mon)} alt={i.doll} loading="lazy" width={72} height={72} className="h-18 w-18 shrink-0 object-contain" />}
+          {i.legendary && <img src={artworkUrl(i.legendary.id)} alt={i.legendary.name} loading="lazy" width={72} height={72} className="h-18 w-18 shrink-0 object-contain" />}
         </article>
       ))}
     </div>
+
+    <h2 className="mt-10 mb-1 text-xl font-extrabold text-gray-800 dark:text-white">Apareceu um lendário: como registrar e levar para o habitat</h2>
+    <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
+      O lendário só aparece de vez em quando, e a chance é baixa. Quando ele estiver na ilha, siga estes passos.
+    </p>
+    <ol className={`${CARD} list-decimal space-y-2 pl-9 text-sm text-gray-600 dark:text-gray-300`}>
+      <li>
+        <strong>Confira se ele está lá.</strong> Assim que chegar, abra a Pokédex e filtre por &quot;Nesta área&quot; (In this area). Normalmente só aparecem Ditto e
+        Drifloon. Se houver uma entrada extra com interrogação ou silhueta, tem um lendário na ilha hoje.
+      </li>
+      <li>
+        <strong>Ache a sala subterrânea.</strong> Ela fica perto do centro da ilha e é fechada por blocos diferentes do terreno (gelo, rocha de lava e
+        similares). Quebre os blocos com Rock Smash.
+      </li>
+      <li>
+        <strong>Converse com o Pokémon.</strong> Ele é registrado na Pokédex e pede para ir com você. Aceite e o Drifloon leva vocês dois de volta para casa.
+      </li>
+      <li>
+        <strong>Coloque ele em uma casa ou habitat.</strong> Depois de trazido, ele pode morar em uma casa ou em um habitat seu. As fontes divergem sobre
+        qual é a exigência exata, então se ele aparecer como &quot;sem casa&quot;, tente uma casa vazia.
+      </li>
+    </ol>
+    <ul className="mt-3 list-disc space-y-1 pl-6 text-sm text-gray-500 dark:text-gray-400">
+      <li>Encontrar o Raikou na história, em Bleak Beach, só registra ele na Pokédex. Para ele morar com você, é preciso fazer amizade na ilha do boneco Pikachu.</li>
+      <li>Você só visita uma ilha por dia, e ela muda às 5h do relógio do console. Se o lendário não veio, tente de novo no dia seguinte.</li>
+      <li>O que você deixa na ilha se perde. Leve o que for guardar antes de voltar.</li>
+      <li>Phione (boneco Starmie) e Cresselia (boneco Butterfree) dependem das DLCs indicadas nos cards acima.</li>
+    </ul>
 
     <h2 className="mt-10 mb-4 text-xl font-extrabold text-gray-800 dark:text-white">Outros lendários e míticos</h2>
     <div className="grid gap-3 sm:grid-cols-2">

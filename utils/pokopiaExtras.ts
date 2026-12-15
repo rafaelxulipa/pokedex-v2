@@ -72,18 +72,20 @@ export interface DreamIsland {
   doll: string;
   resources: string[];
   legendary?: { name: string; id: number };
+  /** Pokémon do boneco, usado como imagem do card */
+  mon?: number;
   dlc?: string;
 }
 
 export const DREAM_ISLANDS: DreamIsland[] = [
-  { doll: 'Pikachu Doll', resources: ['Twine', 'Seaglass Fragments', 'Seashell'], legendary: { name: 'Raikou', id: 243 } },
-  { doll: 'Eevee Doll', resources: ['Leppa Berry', 'Vine Rope', 'Glowing Mushrooms'], legendary: { name: 'Suicune', id: 245 } },
-  { doll: 'Arcanine Doll', resources: ['Iron Ore', 'Gold Ore', 'Glowing Stone'], legendary: { name: 'Entei', id: 244 } },
-  { doll: 'Dragonite Doll', resources: ['Wastepaper', 'Pokémetal', 'Crystal Fragment'], legendary: { name: 'Mewtwo', id: 150 } },
-  { doll: 'Clefairy Doll', resources: ['Cave Mushrooms', 'Copper Ore', 'Limestone'] },
-  { doll: 'Starmie Doll', resources: ['Sea Grapes', 'Small Coral', 'Grubby Pearl'], legendary: { name: 'Phione', id: 489 }, dlc: 'Bubbly Basin' },
-  { doll: 'Butterfree Doll', resources: ['Lovely Flowers', 'Ribbon', 'Large Lost Stylish Relic'], legendary: { name: 'Cresselia', id: 488 }, dlc: 'Dazzling Decorations' },
-  { doll: 'Ditto Doll ou Substitute Doll', resources: ['Ilha aleatória'] },
+  { doll: 'Pikachu Doll', resources: ['Twine', 'Seaglass Fragments', 'Seashell'], mon: 25, legendary: { name: 'Raikou', id: 243 } },
+  { doll: 'Eevee Doll', resources: ['Leppa Berry', 'Vine Rope', 'Glowing Mushrooms'], mon: 133, legendary: { name: 'Suicune', id: 245 } },
+  { doll: 'Arcanine Doll', resources: ['Iron Ore', 'Gold Ore', 'Glowing Stone'], mon: 59, legendary: { name: 'Entei', id: 244 } },
+  { doll: 'Dragonite Doll', resources: ['Wastepaper', 'Pokémetal', 'Crystal Fragment'], mon: 149, legendary: { name: 'Mewtwo', id: 150 } },
+  { doll: 'Clefairy Doll', resources: ['Cave Mushrooms', 'Copper Ore', 'Limestone'], mon: 35 },
+  { doll: 'Starmie Doll', resources: ['Sea Grapes', 'Small Coral', 'Grubby Pearl'], mon: 121, legendary: { name: 'Phione', id: 489 }, dlc: 'Bubbly Basin' },
+  { doll: 'Butterfree Doll', resources: ['Lovely Flowers', 'Ribbon', 'Large Lost Stylish Relic'], mon: 12, legendary: { name: 'Cresselia', id: 488 }, dlc: 'Dazzling Decorations' },
+  { doll: 'Ditto Doll ou Substitute Doll', resources: ['Ilha aleatória'], mon: 132 },
 ];
 
 export const OTHER_LEGENDARIES: { name: string; id: number; how: string }[] = [
